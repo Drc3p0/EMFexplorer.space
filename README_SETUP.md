@@ -1,39 +1,30 @@
-# EMF Explorer Site — Setup Notes
+# EMF Explorer Site: Setup Notes
 
-Drafted 2026-06-13. This is a static site (5 pages + shared CSS/JS) ready for GitHub Pages.
+Static site (5 pages plus shared CSS and JS), published with GitHub Pages at [emfexplorer.space](https://emfexplorer.space). Updated 2026-11-27.
 
 ## Pages
-- `index.html` — Home / sales page (hero, product story, Lectronz buy box)
-- `docs.html` — Assembly guide, safety, how it works
-- `demos.html` — Sound examples, interactive frequency monitor, zine
-- `workshops.html` — Workshop advertisement + contact
-- `tutorials.html` — "What to listen to" field guide
+- `index.html`: Home. Photos of the badge, kit and workshop first, then sound examples, kit contents, how it works, where to buy, workshops, and the founder story.
+- `docs.html`: Assembly guide, safety, how it works.
+- `demos.html`: Soundwalk videos, interactive frequency monitor, workshop slides, zine.
+- `workshops.html`: Workshop details, events by year, and the inquiry form.
+- `tutorials.html`: "What to listen to" field guide.
 
 ## Theme
-Green/space cyberpunk: dark background grid, neon green (#39ff94) + cyan (#5ef1ff) + magenta (#ff5ec4) accents, Orbitron display font + Space Mono body font (loaded from Google Fonts), animated starfield canvas (`assets/main.js`).
+Green/space cyberpunk: dark background grid, neon green (#39ff94), cyan (#5ef1ff) and magenta (#ff5ec4) accents, Orbitron display font and Space Mono body font (Google Fonts), animated starfield canvas (`assets/main.js`).
 
-## Before going live — replace these placeholders
+## Media
+- Photos are capped at 1600 px on the long edge, saved as progressive JPEG with location data removed. Keep new photos to that size so pages stay fast on phones.
+- The soldering demos in `docs.html` play as looping videos from `assets/video/*.mp4` (1 to 2 MB each). The smaller GIF versions in `assets/images/` load only in browsers that can't play the video.
+- YouTube videos on the home page load the player only when someone presses play (see the `.yt-lite` script in `assets/main.js`).
 
-1. **Images** — every `[ bracketed placeholder ]` box marks where a real photo goes. Source images referenced from emfexplorer.space, sporklogic.com, and darcyneal.com (e.g. emfbadgeinhand.jpg, emflisteningtorobot.jpg, ToorcampEMFworkshop.jpeg, etc.) — download the ones you have rights to use and drop them in `assets/images/`, then update the `<div class="image-placeholder">` blocks to `<img>` tags.
+## Contact
+- Workshop inquiries go to hello@darcyneal.com. The form on `workshops.html` opens the visitor's email app with their answers filled in; it does not use a form service.
 
-2. **Lectronz product link** — in `index.html`, find both instances of `REPLACE_WITH_LECTRONZ_PRODUCT_LINK` (one in the Buy Now button, one in the Product JSON-LD `offers.url`) and replace with your real Lectronz product page URL. Lectronz handles EU VAT, tax, and shipping rate collection at checkout.
+## Interactive frequency monitor
+`demos.html` links out to sporklogic.com/frequency-monitor/. To embed it instead, check whether that page can run in an `<iframe>`.
 
-3. **Contact email** — in `workshops.html`, replace `REPLACE_WITH_CONTACT_EMAIL` with your real address.
-
-4. **Interactive Frequency Monitor** — `demos.html` currently links out to sporklogic.com/frequency-monitor/. If you want it embedded directly, check whether it can run in an `<iframe>` (commented-out example included in the HTML).
-
-5. **Custom domain** — add a `CNAME` file (no extension) to the root of this site containing just your domain, e.g.:
-   ```
-   emfexplorer.space
-   ```
-   Then in your domain's DNS settings, point it at GitHub Pages (A records to GitHub's IPs, or a CNAME record to `<username>.github.io` for subdomains). GitHub's docs: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
-
-## Publishing to GitHub Pages
-
-1. Create a new GitHub repo (or use an existing one).
-2. Push these files to the repo (root, or a `/docs` folder — your choice).
-3. In repo Settings → Pages, set the source branch and folder.
-4. Add the `CNAME` file as described above if using a custom domain.
+## Custom domain
+The `CNAME` file holds `emfexplorer.space`. DNS points the domain at GitHub Pages. See [GitHub's custom domain docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
 ## Content sources used
 - https://emfexplorer.space/

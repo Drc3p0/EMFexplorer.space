@@ -252,3 +252,20 @@ function initReveal() {
   init();
   draw();
 })();
+
+// ── Lightweight YouTube embeds (load the player only when clicked) ──────────
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".yt-lite[data-yt]").forEach((el) => {
+    const id = el.getAttribute("data-yt");
+    el.style.backgroundImage = `url("https://i.ytimg.com/vi/${id}/hqdefault.jpg")`;
+    el.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = el.getAttribute("aria-label") || "YouTube video";
+      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      el.replaceChildren(iframe);
+      el.style.cursor = "default";
+    }, { once: true });
+  });
+});

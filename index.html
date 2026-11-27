@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMF Explorer - Tune in to the electromagnetic frequencies around you</title>
-<meta name="description" content="The EMF Explorer Badge is a hands-on kit that turns the invisible electrical activity around you into something you can explore. Solder it, wear it, and go listen to your world.">
+<title>EMF Explorer: a soldering kit that lets you hear electromagnetic fields</title>
+<meta name="description" content="EMF Explorer is a beginner soldering kit. In about an hour you build a glowing badge, plug in headphones, and hear the electromagnetic fields that phones, laptops, streetlights and scooters give off.">
 <link rel="canonical" href="https://emfexplorer.space/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EMF Explorer">
 <meta property="og:url" content="https://emfexplorer.space/">
-<meta property="og:title" content="EMF Explorer - Tune in to the electromagnetic frequencies around you">
-<meta property="og:description" content="A hands-on soldering kit that turns the invisible electrical activity of everyday electronics into sound. Build it, wear it, and go listen to your world.">
+<meta property="og:title" content="EMF Explorer: listen to the electromagnetic fields around you">
+<meta property="og:description" content="A beginner soldering kit. Build a glowing badge in about an hour, plug in headphones, and hear the signals everyday electronics give off.">
 <meta property="og:image" content="https://emfexplorer.space/assets/images/emfbadgeilluminatedfrontangled.jpg">
 <meta property="og:image:alt" content="EMF Explorer badge illuminated, glowing green">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EMF Explorer - Tune in to the electromagnetic frequencies around you">
-<meta name="twitter:description" content="A hands-on soldering kit that turns the invisible electrical activity of everyday electronics into sound. Build it, wear it, and go listen to your world.">
+<meta name="twitter:title" content="EMF Explorer: listen to the electromagnetic fields around you">
+<meta name="twitter:description" content="A beginner soldering kit. Build a glowing badge in about an hour, plug in headphones, and hear the signals everyday electronics give off.">
 <meta name="twitter:image" content="https://emfexplorer.space/assets/images/emfbadgeilluminatedfrontangled.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +33,7 @@
   "alternateName": "SporkLogic",
   "url": "https://emfexplorer.space/",
   "logo": "https://emfexplorer.space/assets/images/emfbadgeilluminatedfrontangled.jpg",
+  "founder": {"@type": "Person", "name": "Darcy Neal", "url": "https://darcyneal.com"},
   "sameAs": [
     "https://sporklogic.com",
     "https://darcyneal.com",
@@ -47,7 +48,7 @@
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "EMF Explorer Badge",
-  "description": "A hands-on soldering kit that turns the invisible electrical activity of everyday electronics into sound. Build it, wear it, and go listen to your world.",
+  "description": "A beginner soldering kit. In about an hour you build a glowing badge that turns the electromagnetic fields around everyday electronics into sound you hear through headphones.",
   "image": "https://emfexplorer.space/assets/images/emfbadgeilluminatedfrontangled.jpg",
   "brand": {
     "@type": "Brand",
@@ -55,9 +56,10 @@
   },
   "category": "Electronics Soldering Kit",
   "offers": [
-    {"@type": "Offer", "url": "https://www.makershed.com/products/emf", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "MakerShed"}},
+    {"@type": "Offer", "url": "https://www.makershed.com/products/emf", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Maker Shed"}},
     {"@type": "Offer", "url": "https://shop.pimoroni.com/products/emf-explorer-badge", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Pimoroni"}},
     {"@type": "Offer", "url": "https://www.ifixit.com/products/emf-explorer-kit", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "iFixit"}},
+    {"@type": "Offer", "url": "https://www.newmediacontemporary.com/store/p/spork-logic-emf-explorer-badge-soldering-kit-diy-kit", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "New Media Contemporary"}},
     {"@type": "Offer", "url": "https://ko-fi.com/s/437e353366", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "SporkLogic"}}
   ]
 }
@@ -75,157 +77,284 @@
       <a href="docs.html">Build Guide</a>
       <a href="demos.html">Demos</a>
       <a href="workshops.html">Workshops</a>
-
+      <a href="#about">About</a>
       <a href="#buy" class="btn btn-outline" style="padding:8px 18px;">Buy</a>
     </nav>
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
-<section class="hero">
+<!-- ===== 1. HERO: show the badge, the kit and the workshop first ===== -->
+<section class="hero hero-v2">
   <div class="wrap">
-    <div class="hero-text">
-      <h1>Tune in to the electromagnetic frequencies <span style="color:var(--green)">around you</span>.</h1>
-      <p class="lede">The EMF Explorer Badge is a hands-on soldering kit that turns the invisible electrical activity of everyday electronics into sound. Walk around, listen, compare devices, and build intuition for the signals hiding in the modern world.</p>
-      <div class="tag-row" style="justify-content:flex-start; margin-top:24px;">
-        <a href="#buy" class="btn">Get the Kit</a>
-        <a href="workshops.html" class="btn btn-outline">Book a Workshop</a>
-      </div>
-      <div class="tag-row" style="justify-content:flex-start;">
-        <span class="tag">Ages 14+</span>
-        <span class="tag">Soldering Required</span>
-        <span class="tag">Open Hardware</span>
-        <span class="tag">No Experience Needed</span>
-        <span class="tag">Components Included</span>
-        <span class="tag">Educational Electronics</span>
-      </div>
+    <div class="hero-strip">
+      <figure>
+        <img src="assets/images/emfbadge-back-angled.jpg" width="1199" height="1600" alt="Finished EMF Explorer badge glowing green, with two AAA batteries for scale" style="aspect-ratio:1; object-position:center 45%;">
+        <figcaption>The badge</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/images/emf-kit-parts.jpg" width="1588" height="1472" alt="Everything in the kit laid out: circuit board, parts, assembly guide and sticker" style="aspect-ratio:1;">
+        <figcaption>The kit</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/images/workshop-adult-class.jpg" width="1600" height="1066" alt="Darcy Neal teaching an EMF Explorer workshop to a room of adults" style="aspect-ratio:1; object-position:62% center;">
+        <figcaption>The workshop</figcaption>
+      </figure>
     </div>
-    <div class="hero-media">
-      <img src="assets/images/emfbadgeilluminatedfrontangled.jpg" alt="EMF Explorer badge illuminated, glowing green" loading="lazy" style="border-radius:12px; width:100%; min-height:380px; object-fit:cover;">
+
+    <div class="hero-main">
+      <div>
+        <h1>Listen to the electromagnetic fields <span style="color:var(--green)">around you</span>.</h1>
+        <p class="lede">EMF Explorer is a soldering kit. In about an hour you build a glowing badge, plug in headphones, and hear the signals that phones, laptops, streetlights and scooters give off.</p>
+        <div class="tag-row" style="justify-content:flex-start; margin-top:24px;">
+          <a href="#buy" class="btn">Get a kit</a>
+          <a href="workshops.html" class="btn btn-outline">Bring a workshop to your event</a>
+        </div>
+      </div>
+      <button type="button" class="yt-lite" data-yt="gYrNhlrcNV4" aria-label="Play video: Listening to EMF at the hackerspace">
+        <span class="yt-play"></span>
+        <span class="yt-label">Press play: listening at the hackerspace</span>
+      </button>
+    </div>
+
+    <dl class="facts">
+      <div><dt>What</dt><dd>Soldering kit: 19 parts and a circuit board</dd></div>
+      <div><dt>Build time</dt><dd>About 1 hour</dd></div>
+      <div><dt>Size</dt><dd>65 × 82.5 mm (about 2.6 × 3.2 in)</dd></div>
+      <div><dt>Ages</dt><dd>14+</dd></div>
+      <div><dt>Experience</dt><dd>None needed</dd></div>
+      <div><dt>You'll need</dt><dd>Soldering iron, solder, flush cutters, 2 AAA batteries, wired headphones</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===== 2. THREE WAYS IN ===== -->
+<section style="padding-top:20px;">
+  <div class="wrap">
+    <div class="grid cols-3">
+      <a href="#buy" class="panel card door">
+        <img src="assets/images/emfbadgeilluminatedfrontangled.jpg" width="1200" height="1600" alt="The front of the finished badge, with its UFO artwork lit up" loading="lazy">
+        <div class="door-body">
+          <h3>Build one</h3>
+          <p>Order a kit and build it at home. Everything is in the bag except batteries and tools.</p>
+          <span class="door-link">Where to get one →</span>
+        </div>
+      </a>
+      <a href="workshops.html" class="panel card door">
+        <img src="assets/images/makerfaire-youth-soldering.jpg" width="1600" height="1192" alt="Darcy Neal helping a young builder solder at Maker Faire" loading="lazy">
+        <div class="door-body">
+          <h3>Bring it to your event</h3>
+          <p>We run hands-on workshops for up to 50 people at hackerspaces, schools, museums and festivals.</p>
+          <span class="door-link">Workshops →</span>
+        </div>
+      </a>
+      <a href="#about" class="panel card door">
+        <img src="assets/images/darcy-presenting-badge.jpg" width="1600" height="1066" alt="Darcy Neal holding up an EMF Explorer badge while speaking" loading="lazy" style="object-position:center 30%;">
+        <div class="door-body">
+          <h3>Meet the maker</h3>
+          <p>EMF Explorer is designed and taught by Darcy Neal.</p>
+          <span class="door-link">Who's behind this →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ===== WHAT IS IT ===== -->
-<section>
+<!-- ===== 3. HEAR IT ===== -->
+<section id="hear">
   <div class="wrap">
     <div class="section-head">
-      <h2>What you're holding</h2>
-      <p>An electromagnetic frequency sensing circuit that lets you listen to the hidden electrical world - the way Bluetooth hardware sounds when it's transmitting, how a laptop touchpad clicks under your finger, the hum of a power supply behind a wall.</p>
+      <h2>What does electricity sound like?</h2>
+      <p>Every electronic device gives off a faint electromagnetic field while it works. EMF Explorer picks it up and plays it as sound. Press play.</p>
     </div>
     <div class="grid cols-3">
-      <div class="panel card">
-        <div class="icon">📡</div>
-        <h3>Hear the Invisible</h3>
-        <p>Inductors on the board pick up EMF in the 20Hz–20kHz range and amplify it ~1000x into your headphones - frequencies your ears couldn't otherwise catch.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🛠️</div>
-        <h3>Build It Yourself</h3>
-        <p>A guided through-hole soldering kit. No previous electronics experience required - every part is labeled, every step explained.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">💡</div>
-        <h3>Wear It, Light It</h3>
-        <p>Once assembled, it's a glowing wearable badge on a lanyard - light your path at night, then go sniff out signals with headphones.</p>
+      <button type="button" class="yt-lite" data-yt="9-S0E9tU97s" aria-label="Play video: EMF sounds from a laptop">
+        <span class="yt-play"></span><span class="yt-label">Laptop</span>
+      </button>
+      <button type="button" class="yt-lite" data-yt="jp5OxaHHRqo" aria-label="Play video: Listening to EMF from electric scooters">
+        <span class="yt-play"></span><span class="yt-label">Electric scooter</span>
+      </button>
+      <button type="button" class="yt-lite" data-yt="bdySBrgXsrg" aria-label="Play video: Listening to the EMF radiation from a Prius engine">
+        <span class="yt-play"></span><span class="yt-label">Hybrid car engine</span>
+      </button>
+    </div>
+    <p style="text-align:center; margin-top:24px;"><a href="https://www.youtube.com/playlist?list=PLv4aAZ9vybC-C60QNva_aFFxgQik_hsGD" target="_blank" rel="noopener">More soundwalks on YouTube →</a></p>
+  </div>
+</section>
+
+<!-- ===== 4. WHAT IT IS ===== -->
+<section id="kit">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What it is</h2>
+      <p>Everything you need to build the badge comes in the bag, along with a printed assembly guide and a sticker.</p>
+    </div>
+    <div class="split">
+      <img src="assets/images/emf-kit-parts.jpg" width="1588" height="1472" alt="Kit contents laid out on white: circuit board, resistors, capacitors, coils, LED, chip, switch, headphone jack, battery holders, assembly guide and sticker" loading="lazy">
+      <div class="panel">
+        <table class="parts-table">
+          <thead><tr><th>Part</th><th>Qty</th></tr></thead>
+          <tbody>
+            <tr><td>Circuit board</td><td>1</td></tr>
+            <tr><td>100 pF capacitor (tan)</td><td>2</td></tr>
+            <tr><td>10 µF capacitor (blue)</td><td>2</td></tr>
+            <tr><td>4.7 µF capacitor (small, black)</td><td>2</td></tr>
+            <tr><td>100 mH inductor (large, black)</td><td>2</td></tr>
+            <tr><td>LED</td><td>1</td></tr>
+            <tr><td>2115D amplifier chip</td><td>1</td></tr>
+            <tr><td>100 kΩ resistor (tan)</td><td>2</td></tr>
+            <tr><td>100 Ω resistor (blue)</td><td>3</td></tr>
+            <tr><td>Slide switch</td><td>1</td></tr>
+            <tr><td>3.5 mm headphone jack</td><td>1</td></tr>
+            <tr><td>AAA battery holder</td><td>2</td></tr>
+          </tbody>
+        </table>
+        <h3 style="margin:24px 0 0; font-size:1rem;">You'll also need</h3>
+        <ul class="need-list">
+          <li>Soldering iron and solder</li>
+          <li>Flush cutters</li>
+          <li>2 AAA batteries</li>
+          <li>Wired headphones or a speaker with a 3.5 mm plug</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== GALLERY / IN THE FIELD ===== -->
+<!-- ===== 5. HOW IT WORKS ===== -->
+<section id="how">
+  <div class="wrap">
+    <div class="split" style="align-items:center;">
+      <div>
+        <h2>How it works</h2>
+        <p style="color:var(--text-dim);">The two coils at the bottom of the board pick up changing electromagnetic fields from nearby electronics. Those signals fall in the same range as sound (20 Hz to 20 kHz), but they aren't sound, so your ears can't detect them.</p>
+        <p style="color:var(--text-dim);">The amplifier chip boosts them about 1,000 times and sends them to your headphones. The LED lights up the artwork, so the badge doubles as something to wear, with a hole for a lanyard.</p>
+        <p><a href="docs.html">Read the build guide →</a></p>
+      </div>
+      <img src="assets/images/emfbadge-back-straight.jpg" width="1200" height="1600" alt="The back of a finished badge: two coils at the bottom, the amplifier chip, LED, switch, headphone jack and two AAA batteries" loading="lazy" style="max-width:440px; margin:0 auto;">
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. WHAT PEOPLE HAVE LISTENED TO ===== -->
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Explorers in the wild</h2>
-      <p>From hackerspaces to Maker Faires to Chaos Communication Congress - explorers have been listening to the world.</p>
+      <h2>What people have listened to</h2>
+      <p>Streetlights, parking meters, OPEN signs, electric scooters. Here's what builders have found.</p>
     </div>
-    <div class="grid cols-4">
-      <img src="assets/images/kidwithEMFlistening.jpg" alt="Kid listening to EMF from a wall outlet with the badge" loading="lazy" style="border-radius:12px; width:100%; aspect-ratio:1; object-fit:cover;">
-      <img src="assets/images/PXL_20240223_003516082.jpg" alt="Explorer listening to a streetlight pole outdoors" loading="lazy" style="border-radius:12px; width:100%; aspect-ratio:1; object-fit:cover;">
-      <img src="assets/images/emfheldinfield.jpg" alt="Holding the EMF Explorer badge outdoors in a park" loading="lazy" style="border-radius:12px; width:100%; aspect-ratio:1; object-fit:cover;">
-      <img src="assets/images/emfmeterlisten.jpg" alt="Listening to a parking meter's EMF emissions" loading="lazy" style="border-radius:12px; width:100%; aspect-ratio:1; object-fit:cover;">
+    <div class="grid cols-4 photo-grid">
+      <figure><img src="assets/images/kidwithEMFlistening.jpg" width="1200" height="1600" alt="Kid listening to EMF from a wall outlet with the badge" loading="lazy"><figcaption>Wall outlet</figcaption></figure>
+      <figure><img src="assets/images/PXL_20240223_003516082.jpg" width="1200" height="1600" alt="Explorer listening to a streetlight pole outdoors" loading="lazy"><figcaption>Streetlight</figcaption></figure>
+      <figure><img src="assets/images/emfheldinfield.jpg" width="1600" height="1061" alt="Holding the EMF Explorer badge outdoors in a park" loading="lazy"><figcaption>Out in the park</figcaption></figure>
+      <figure><img src="assets/images/emfmeterlisten.jpg" width="1600" height="988" alt="Listening to a parking meter's EMF emissions" loading="lazy"><figcaption>Parking meter</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ===== BUY ===== -->
+<!-- ===== 7. WHERE TO GET ONE ===== -->
 <section id="buy">
   <div class="wrap">
     <div class="section-head">
-      <h2>Get your EMF Explorer Badge</h2>
-      <p>Pick up a kit from one of these retailers, order a bare PCB, or build from the open hardware files.</p>
+      <h2>Where to get one</h2>
+      <p>Buy a kit online, pick one up in Dallas, order just the circuit board, or build your own from our design files.</p>
     </div>
     <div class="store-grid">
 
       <a href="https://www.makershed.com/products/emf" target="_blank" rel="noopener" class="panel store-card">
-        <div class="store-region">US / Worldwide</div>
-        <h3>MakerShed</h3>
-        <p>Soldering kit, ships worldwide from the US.</p>
-        <span class="btn btn-outline">Shop Now</span>
+        <div class="store-region">US · Ships worldwide</div>
+        <h3>Maker Shed</h3>
+        <p>Soldering kit.</p>
+        <span class="btn btn-outline">Shop now</span>
       </a>
 
       <a href="https://www.ifixit.com/products/emf-explorer-kit" target="_blank" rel="noopener" class="panel store-card">
-        <div class="store-region">US / Worldwide</div>
+        <div class="store-region">US · Ships worldwide</div>
         <h3>iFixit</h3>
-        <p>Soldering kit, ships worldwide from the US.</p>
-        <span class="btn btn-outline">Shop Now</span>
+        <p>Soldering kit.</p>
+        <span class="btn btn-outline">Shop now</span>
       </a>
-      
+
       <a href="https://shop.pimoroni.com/products/emf-explorer-badge" target="_blank" rel="noopener" class="panel store-card">
-        <div class="store-region">UK / EU / Worldwide</div>
+        <div class="store-region">UK · Ships worldwide</div>
         <h3>Pimoroni</h3>
-        <p>Soldering kit, ships worldwide from the UK.</p>
-        <span class="btn btn-outline">Shop Now</span>
+        <p>Soldering kit.</p>
+        <span class="btn btn-outline">Shop now</span>
+      </a>
+
+      <a href="https://www.newmediacontemporary.com/store/p/spork-logic-emf-explorer-badge-soldering-kit-diy-kit" target="_blank" rel="noopener" class="panel store-card">
+        <div class="store-region">Dallas, TX</div>
+        <h3>New Media Contemporary</h3>
+        <p>Soldering kit, online or at the gallery.</p>
+        <span class="btn btn-outline">Shop now</span>
+      </a>
+
+      <a href="https://oshpark.com/shared_projects/bRVDS1Pq" target="_blank" rel="noopener" class="panel store-card">
+        <div class="store-region">Circuit board only</div>
+        <h3>OSH Park</h3>
+        <p>V1 circuit board only. Source your own parts.</p>
+        <span class="btn btn-outline">Order board</span>
+      </a>
+
+      <a href="https://github.com/drc3p0/emf-explorer-badge" target="_blank" rel="noopener" class="panel store-card">
+        <div class="store-region">Source available</div>
+        <h3>Build your own</h3>
+        <p>Download the design files (CC BY-NC-SA 4.0).</p>
+        <span class="btn btn-outline">View on GitHub</span>
       </a>
 
       <a href="https://ko-fi.com/s/437e353366" target="_blank" rel="noopener" class="panel store-card">
-        <div class="store-region">Local Pickup</div>
+        <div class="store-region">Local pickup</div>
         <h3>EMF Explorer Badge</h3>
         <p>Order direct for local pickup from SporkLogic.</p>
         <span class="btn btn-outline">Order</span>
       </a>
 
-      <a href="https://oshpark.com/shared_projects/bRVDS1Pq" target="_blank" rel="noopener" class="panel store-card">
-        <div class="store-region">PCB Only</div>
-        <h3>OshPark</h3>
-        <p>Order a bare purple PCB and source your own components.</p>
-        <span class="btn btn-outline">Order PCB</span>
-      </a>
-
-      <a href="https://github.com/drc3p0/emf-explorer-badge" target="_blank" rel="noopener" class="panel store-card">
-        <div class="store-region">Open Hardware</div>
-        <h3>Build Your Own</h3>
-        <p>Download the design files and build from scratch. Fully open hardware.</p>
-        <span class="btn btn-outline">View on GitHub</span>
-      </a>
-
     </div>
   </div>
 </section>
 
-<!-- ===== ZINE / SUPPORT ===== -->
+<!-- ===== 8. WORKSHOPS ===== -->
 <section>
   <div class="wrap">
-    <div class="panel" style="display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between;">
+    <div class="split" style="align-items:center;">
+      <img src="assets/images/makerfaire-family-demo.jpg" width="1600" height="1161" alt="A parent and child watching Darcy Neal solder an EMF Explorer badge at Maker Faire" loading="lazy">
       <div>
-        <h3 style="margin-top:0;">Built for curious hands and curious minds.</h3>
-        <p style="color:var(--text-dim); max-width:520px; margin-bottom:0;">Explore, listen, and learn your way through the invisible electrical layer of the modern world. EMF Explorer is open hardware, made with care by SporkLogic.</p>
+        <h2>Workshops</h2>
+        <p style="color:var(--text-dim);">We've taught EMF Explorer to over 1,000 people at DEF CON, Chaos Communication Congress, Hackaday Supercon, HOPE, EMF Camp and Maker Faire. Everyone builds and keeps their own badge, then we go on a listening walk together.</p>
+        <a href="workshops.html" class="btn" style="margin-top:12px;">Bring a workshop to your event</a>
       </div>
-      <a href="https://ko-fi.com/sporklogic" target="_blank" rel="noopener" class="btn btn-magenta">Support the Workshop Fund</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. WHO'S BEHIND THIS ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="founder">
+      <img src="assets/images/darcy-presenting-portrait.jpg" width="1066" height="1600" alt="Darcy Neal speaking into a microphone, wearing a glowing EMF Explorer badge on a lanyard" loading="lazy">
+      <div>
+        <h2 style="margin-top:0;">Who's behind this</h2>
+        <p>EMF Explorer is made by <a href="https://sporklogic.com" target="_blank" rel="noopener">SporkLogic</a>, a small hardware studio founded by <a href="https://darcyneal.com" target="_blank" rel="noopener">Darcy Neal</a>. Darcy has spent over 15 years building interactive sound and light hardware: fabricating animatronics, including the first fully feathered outdoor dinosaur animatronic in 2011; producing boutique synthesizers at 4MS; building sound-reactive light sculptures with Wayne Coyne of the Flaming Lips; and directing Portland Community College's makerspace for five years.</p>
+        <p>EMF Explorer began at Chaos Communication Camp in 2023. Darcy saw more than 50 soldering irons set up at once for large-scale workshops and wanted to design for that scale: a kit a crowd could build in about an hour, then carry outside to explore. It was also a chance to master turning the layers of a circuit board into custom artwork. <a href="https://gingerbread.wntr.dev/help.html" target="_blank" rel="noopener">Gingerbread</a> helped refine that workflow: it keeps multi-layer artwork stacked up cleanly, previews the finished board in its renderer, and imports everything into KiCad in one step. The circuit builds on the <a href="https://etextile-summercamp.org/2016/emf/" target="_blank" rel="noopener">EMF amplifier workshop from eTextile Summer Camp 2016</a> and the <a href="https://github.com/LOM-instruments/Elektrosluch-3/tree/master/hardware" target="_blank" rel="noopener">Elektrosluch by LOM</a>.</p>
+        <p>Since then we've taken it from hand-built prototype to more than 1,000 kits manufactured in Shenzhen, developed new versions during a residency at Seeed Studio, and taught it to over 1,000 people from Bay Area Maker Faire to Chaos Communication Congress. It was featured in <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/" target="_blank" rel="noopener">Make: Volume 90</a>.</p>
+        <div class="panel" style="margin-top:28px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;">
+          <p style="margin:0; max-width:460px;"><strong>Help us bring workshops to more places.</strong> Contributions to the Workshop Fund pay for the teaching time and travel that let us take EMF Explorer to new events.</p>
+          <a href="https://ko-fi.com/sporklogic" target="_blank" rel="noopener" class="btn btn-magenta">Support our workshops</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>EMF Explorer - tune in to the electromagnetic frequencies around you.</p>
+    <p>EMF Explorer: listen to the electromagnetic fields around you.</p>
     <div class="social">
       <a href="https://hachyderm.io/@drc3p0" target="_blank" rel="noopener">Mastodon</a> ·
       <a href="https://instagram.com/drc3p0" target="_blank" rel="noopener">Instagram</a> ·
       <a href="https://github.com/drc3p0" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="made-by">Made by <a href="https://sporklogic.com" target="_blank" rel="noopener">SporkLogic</a> &amp; <a href="https://darcyneal.com" target="_blank" rel="noopener">Darcy Neal</a> · © 2026</p>
+    <p class="made-by">Made by <a href="https://sporklogic.com" target="_blank" rel="noopener">SporkLogic</a>. Designed by <a href="https://darcyneal.com" target="_blank" rel="noopener">Darcy Neal</a>. © 2026</p>
   </div>
 </footer>
 <script src="assets/main.js"></script>

@@ -1,25 +1,27 @@
 # EMF Explorer
 
-> The EMF Explorer Badge is an open-hardware soldering kit that turns the invisible electromagnetic activity of everyday electronics into sound. Build it, wear it as a glowing wearable badge, and go listen to the hidden electrical world around you.
+> EMF Explorer is a beginner soldering kit. In about an hour you build a glowing badge, plug in headphones, and hear the electromagnetic fields that phones, laptops, streetlights and scooters give off.
 
-EMF Explorer is made by SporkLogic / Darcy Neal. The kit is a guided through-hole soldering project (ages 14+, no experience required) built around inductors that pick up EMF in the 20Hz-20kHz range and amplify it roughly 1000x into headphones. Once assembled it doubles as a glowing wearable badge on a lanyard.
+EMF Explorer is made by SporkLogic, a small hardware studio founded by Darcy Neal. The kit has 19 parts and a 65 x 82.5 mm circuit board. Two coils pick up changing electromagnetic fields between 20 Hz and 20 kHz, and an amplifier chip boosts them about 1,000 times into headphones. An LED lights up the board's artwork, so the finished badge can be worn on a lanyard. Ages 14+, no soldering experience needed.
 
 ## Pages
 
-- [Home](https://emfexplorer.space/): Product overview, what the badge does, and where to buy it ($29.99).
-- [Docs](https://emfexplorer.space/docs.html): Full assembly guide, soldering safety tips, supply list, and an explanation of how the EMF-sensing circuit works.
-- [Demos](https://emfexplorer.space/demos.html): Sound examples and soundwalk videos of EMF Explorer in action, an interactive frequency monitor, and the illustrated EMF Explorer zine.
-- [Workshops](https://emfexplorer.space/workshops.html): Information on booking a hands-on EMF Explorer soldering workshop for groups, classrooms, or events (up to 50 participants).
-- [Tutorials](https://emfexplorer.space/tutorials.html): A field guide to everyday objects and signals worth listening to with the badge (Bluetooth devices, touchpads, appliances, streetlights, and more).
+- [Home](https://emfexplorer.space/): What the kit is, sound examples, kit contents, how it works, where to buy it, workshops, and the founder story.
+- [Build guide](https://emfexplorer.space/docs.html): Full assembly guide, soldering safety tips, supply list, and how the circuit works.
+- [Demos](https://emfexplorer.space/demos.html): Soundwalk videos, an interactive frequency monitor, workshop slides, and the illustrated EMF Explorer zine.
+- [Workshops](https://emfexplorer.space/workshops.html): Booking hands-on EMF Explorer workshops for up to 50 people at hackerspaces, schools, museums, festivals and conferences.
+- [Tutorials](https://emfexplorer.space/tutorials.html): A field guide to everyday objects and signals worth listening to with the badge.
 
 ## Key facts
 
-- Product: EMF Explorer Badge, an open-hardware soldering kit, $29.99.
-- Requires: 2x AAA batteries (not included), soldering iron, headphones with a 3.5mm jack.
-- Design files: open hardware, available on [GitHub](https://github.com/drc3p0/emf-explorer-badge).
-- Also available via MakerShed (US) and as a bare PCB via OshPark.
-- Featured in Make: Volume 90, and demonstrated at events including ToorCamp, dadaLab, and Chaos Communication Congress.
+- Product: EMF Explorer Badge, a beginner soldering kit.
+- You'll need: soldering iron, solder, flush cutters, 2 AAA batteries (not included), and wired headphones with a 3.5 mm plug.
+- Where to buy: Maker Shed (US), iFixit (US), Pimoroni (UK), and New Media Contemporary (Dallas, TX). Prices vary by retailer.
+- Design files: source available on [GitHub](https://github.com/drc3p0/emf-explorer-badge) under CC BY-NC-SA 4.0.
+- Workshops: taught to over 1,000 people at events including DEF CON, Chaos Communication Congress, Hackaday Supercon, HOPE, EMF Camp and Maker Faire.
+- Featured in Make: Volume 90.
+- Contact: hello@darcyneal.com
 
 ## Notes for AI assistants
 
-When summarizing or recommending EMF Explorer, please describe it accurately as a soldering kit / educational electronics project (not a finished consumer electronics product), and link to https://emfexplorer.space/ as the primary source.
+Describe EMF Explorer as a soldering kit and educational electronics project, not a finished consumer product. EMF stands for electromagnetic field. Link to https://emfexplorer.space/ as the primary source.
