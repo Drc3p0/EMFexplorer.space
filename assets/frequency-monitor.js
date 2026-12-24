@@ -12,6 +12,23 @@
 
   const ctx = canvas.getContext("2d");
   let started = false;
+  let audioCtx, stream, frame, resizeHandler;
+  let session = 0;
+
+  function stopMonitor(message = "Monitor stopped") {
+    session++;
+    started = false;
+    cancelAnimationFrame(frame);
+    if (resizeHandler) window.removeEventListener("resize", resizeHandler);
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    if (audioCtx) audioCtx.close().catch(() => {});
+    stream = audioCtx = resizeHandler = null;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    peakOverlay.replaceChildren();
+    startBtn.disabled = false;
+    startBtn.textContent = "Start monitor";
+    statusEl.textContent = message;
+  }
 
   function hzLabel(f) {
     return f >= 1000
@@ -72,25 +89,24 @@
     startBtn.disabled = true;
     startBtn.textContent = "Starting...";
 
-    let audioCtx, stream;
-    try {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") {
-        try { await audioCtx.resume(); } catch (_) {}
-      }
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-      });
-    } catch (err) {
-      if (statusEl) statusEl.textContent = "Couldn't start microphone: " + (err && err.message ? err.message : err);
-      startBtn.disabled = false;
-      startBtn.textContent = "Start Exploring";
-      started = false;
+    const token = ++session;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") await audioCtx.resume();
+    if (session !== token) return;
+    const input = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+    if (session !== token) {
+      input.getTracks().forEach(track => track.stop());
       return;
     }
-
-    startBtn.style.display = "none";
-    if (statusEl) statusEl.textContent = "Listening...";
+    stream = input;
+    stream.getTracks().forEach(track => track.addEventListener("ended", () => {
+      if (token === session) stopMonitor("Input disconnected. Select a microphone and try again.");
+    }));
+    startBtn.disabled = false;
+    startBtn.textContent = "Stop monitor";
+    statusEl.textContent = "Listening · Audio frequency (Hz)";
 
     const src = audioCtx.createMediaStreamSource(stream);
     const analyser = audioCtx.createAnalyser();
@@ -111,7 +127,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
+    resizeHandler = resizeCanvas;
+    window.addEventListener("resize", resizeHandler);
 
     const nyquist = audioCtx.sampleRate / 2;
     const minHz = 20;
@@ -180,17 +197,18 @@
         peakOverlay.appendChild(span);
       });
 
-      requestAnimationFrame(draw);
+      frame = requestAnimationFrame(draw);
     }
     draw();
   }
 
   startBtn.addEventListener("click", () => {
-    startExploring().catch((err) => {
-      if (statusEl) statusEl.textContent = "Couldn't start microphone: " + (err && err.message ? err.message : err);
-      started = false;
-      startBtn.disabled = false;
-      startBtn.textContent = "Start Exploring";
+    if (started) return stopMonitor();
+    const pending = startExploring();
+    const token = session;
+    pending.catch(() => {
+      if (token === session) stopMonitor("Check microphone access and your input device, then try again.");
     });
   });
+  window.addEventListener("pagehide", () => stopMonitor());
 })();

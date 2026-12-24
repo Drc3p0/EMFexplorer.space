@@ -37,74 +37,38 @@
 </script>
 </head>
 <body>
-<canvas id="starfield"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<canvas aria-hidden="true" id="starfield"></canvas>
 
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand"><span class="dot"></span>EMF <span class="accent">EXPLORER</span></a>
-    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-    <nav class="site-nav">
+    <button class="nav-toggle" aria-controls="primary" aria-expanded="false" aria-label="Toggle menu">☰</button>
+    <nav class="site-nav" id="primary">
       <a href="index.html">Home</a>
       <a href="docs.html">Build Guide</a>
+      <a href="tutorials.html">Field Guide</a>
       <a href="demos.html">Demos</a>
       <a href="workshops.html">Workshops</a>
-      <a href="index.html#about">About</a>
+      <a href="about.html">About</a>
 
       <a href="index.html#buy" class="btn btn-outline" style="padding:8px 18px;">Buy</a>
     </nav>
   </div>
 </header>
-
-<section class="hero" style="padding-bottom:20px;">
-  <div class="wrap" style="display:block;">
-    <img src="assets/images/workshop-adult-class.jpg" width="1600" height="1066" alt="Darcy Neal teaching an EMF Explorer workshop to a room of adults, with the badge on screen" style="width:100%; height:auto; max-height:460px; object-fit:cover; border-radius:12px; border:1px solid var(--border); margin-bottom:32px;">
-    <h1>Build it, then go listen: an EMF Explorer workshop</h1>
-    <p class="lede">We start with a short talk on what electromagnetic fields are and where they come from. Then everyone solders their own badge, and we finish with a listening walk to hear what we can find.</p>
-    <div class="tag-row" style="justify-content:flex-start; margin-top:24px;">
-      <a href="#contact" class="btn">Book a workshop</a>
-      <a href="index.html#buy" class="btn btn-outline">Get a kit</a>
-    </div>
+<main id="main">
+<div class="wrap attend">At a workshop now? <a href="docs.html">Open the build guide →</a></div><section class="hero lead"><div class="wrap">
+  <div><span class="eyebrow">EMF Explorer workshops</span>
+    <h1>Build a badge. <span class="accent">Take a soundwalk.</span></h1>
+    <p>I’ll show you how to solder an EMF Explorer from individual parts. Once everyone’s badge is working, we’ll put on headphones and take a walk to hear what we can find.</p>
+<p>I’ve taught thousands of people at hacker camps, museums, makerspaces and conferences around the world.</p>
+<div class="choices"><a href="#contact" class="btn">Host a workshop</a><a href="index.html#buy">Get a kit →</a></div>
   </div>
-</section>
-
-<!-- ===== AT A GLANCE ===== -->
-<section style="padding-top:20px;">
-  <div class="wrap">
-    <div class="grid cols-3">
-      <div class="panel card">
-        <div class="icon">👥</div>
-        <h3>Scales to 50 people</h3>
-        <p>Designed for up to 50 people at a time. Taught to over 1,000 people at events around the world.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🌍</div>
-        <h3>Travels well</h3>
-        <p>Run at hackerspaces, museums, classrooms, makerspaces, and large festivals: anywhere with tables and power outlets.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🎒</div>
-        <h3>Take-home kit</h3>
-        <p>Every participant builds and keeps their own EMF Explorer badge, a souvenir that keeps teaching after the workshop ends.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOLLOW ALONG ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="panel callout" style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;">
-      <div>
-        <h3 style="margin-top:0; margin-bottom:4px;">At a workshop right now?</h3>
-        <p style="color:var(--text-dim); margin-bottom:0;">Pull up the step-by-step build guide on your phone: assembly steps, safety tips, and how the circuit works.</p>
-      </div>
-      <a href="docs.html" class="btn btn-outline" style="white-space:nowrap;">Open the build guide</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== WHAT HAPPENS ===== -->
-<section style="padding-top:0;">
+  <img src="assets/images/workshop-adult-class.jpg" alt="Darcy teaching a room of workshop participants" fetchpriority="high">
+</div></section><section><div class="wrap">
+<h2>Planning a session</h2>
+<dl class="facts"><div><dt>Experience</dt><dd>Beginners welcome</dd></div><div><dt>Ages</dt><dd>14+</dd></div><div><dt>Group size</dt><dd>Up to 50 per build session</dd></div><div><dt>Space</dt><dd>Tables and power outlets</dd></div><div><dt>Equipment</dt><dd>Soldering stations and tools</dd></div><div><dt>Take home</dt><dd>Your own EMF Explorer</dd></div></dl>
+</div></section><section style="padding-top:0;">
   <div class="wrap">
     <div class="panel">
       <h2>What happens in a session</h2>
@@ -129,8 +93,6 @@
     </div>
   </div>
 </section>
-
-<!-- ===== WHERE IT'S BEEN ===== -->
 <section style="padding-top:0;">
   <div class="wrap">
     <div class="section-head">
@@ -189,11 +151,9 @@
       </div>
     </div>
 
-    <p style="color:var(--text-dim); margin-top:20px; text-align:center;">Also featured in <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/" target="_blank" rel="noopener">Make: Volume 90</a>. Darcy teaches other electronics and fabrication workshops too: <a href="https://darcyneal.com/workshops/" target="_blank" rel="noopener">see the full catalog</a>.</p>
+    <p style="color:var(--text-dim); margin-top:20px; text-align:center;">I wrote about the badge in <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/" target="_blank" rel="noopener">Make: Volume 90</a>. I teach other electronics and fabrication workshops too: <a href="https://sporklogic.com/workshops/" target="_blank" rel="noopener">see the full catalog</a>.</p>
   </div>
 </section>
-
-<!-- ===== FORMATS ===== -->
 <section style="padding-top:0;">
   <div class="wrap">
     <div class="section-head">
@@ -215,8 +175,6 @@
     </div>
   </div>
 </section>
-
-<!-- ===== PRINT MATERIALS ===== -->
 <section style="padding-top:0;">
   <div class="wrap">
     <div class="panel" style="display:flex; flex-wrap:wrap; gap:24px; align-items:center;">
@@ -231,13 +189,11 @@
     </div>
   </div>
 </section>
-
-<!-- ===== CONTACT ===== -->
 <section id="contact" style="padding-top:0;">
   <div class="wrap">
     <div class="panel" style="max-width:680px; margin:0 auto;">
       <h2 style="margin-top:0;">Interested in a workshop?</h2>
-      <p style="color:var(--text-dim);">Tell us about your event: where it is, how many people you expect, and roughly when. We'll get back to you about availability.</p>
+      <p style="color:var(--text-dim);">Tell me about your event, including where it is, how many people you expect, and roughly when. I’ll get back to you about availability.</p>
 
       <!-- Sending opens the visitor's email app with the details filled in, addressed to hello@darcyneal.com. -->
       <form id="workshop-form" action="mailto:hello@darcyneal.com" method="post" enctype="text/plain">
@@ -266,17 +222,17 @@
           </div>
           <div class="form-group">
             <label for="contact_timing">Rough timing</label>
-            <input type="text" id="contact_timing" name="timing" placeholder="e.g. August 2026">
+            <input type="text" id="contact_timing" name="timing" placeholder="Month or possible dates">
           </div>
         </div>
 
         <div class="form-group">
-          <label for="contact_message">Anything else we should know?</label>
+          <label for="contact_message">Anything else I should know?</label>
           <textarea id="contact_message" name="message" rows="4" placeholder="Format preference, budget, special considerations..."></textarea>
         </div>
 
         <button type="submit" class="btn">Email your inquiry</button>
-        <p style="color:var(--text-dim); font-size:0.8rem; margin-top:12px; margin-bottom:0;">This opens your email app with your answers filled in. Or write to us directly at <a href="mailto:hello@darcyneal.com">hello@darcyneal.com</a>.</p>
+        <p style="color:var(--text-dim); font-size:0.8rem; margin-top:12px; margin-bottom:0;">This opens your email app with your answers filled in. Or write to me directly at <a href="mailto:hello@darcyneal.com">hello@darcyneal.com</a>.</p>
       </form>
       <script>
         document.getElementById("workshop-form").addEventListener("submit", (e) => {
@@ -294,7 +250,7 @@
     </div>
   </div>
 </section>
-
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <p>EMF Explorer: listen to the electromagnetic fields around you.</p>

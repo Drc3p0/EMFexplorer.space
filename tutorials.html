@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tutorials - EMF Explorer</title>
+<title>Field Guide - EMF Explorer</title>
 <meta name="description" content="Guides for going exploring with your EMF Explorer Badge - what to listen to, what you'll hear, and where to learn more.">
 <link rel="canonical" href="https://emfexplorer.space/tutorials.html">
 
@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EMF Explorer">
 <meta property="og:url" content="https://emfexplorer.space/tutorials.html">
-<meta property="og:title" content="Tutorials - EMF Explorer">
+<meta property="og:title" content="Field Guide - EMF Explorer">
 <meta property="og:description" content="Guides for going exploring with your EMF Explorer Badge - what to listen to, what you'll hear, and where to learn more.">
 <meta property="og:image" content="https://emfexplorer.space/assets/images/emfbadgeilluminatedfrontangled.jpg">
 <meta property="og:image:alt" content="EMF Explorer badge illuminated, glowing green">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tutorials - EMF Explorer">
+<meta name="twitter:title" content="Field Guide - EMF Explorer">
 <meta name="twitter:description" content="Guides for going exploring with your EMF Explorer Badge - what to listen to, what you'll hear, and where to learn more.">
 <meta name="twitter:image" content="https://emfexplorer.space/assets/images/emfbadgeilluminatedfrontangled.jpg">
 
@@ -31,126 +31,49 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://emfexplorer.space/"},
-    {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://emfexplorer.space/tutorials.html"}
+    {"@type": "ListItem", "position": 2, "name": "Field Guide", "item": "https://emfexplorer.space/tutorials.html"}
   ]
 }
 </script>
 </head>
 <body>
-<canvas id="starfield"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<canvas aria-hidden="true" id="starfield"></canvas>
 
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand"><span class="dot"></span>EMF <span class="accent">EXPLORER</span></a>
-    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-    <nav class="site-nav">
+    <button class="nav-toggle" aria-controls="primary" aria-expanded="false" aria-label="Toggle menu">☰</button>
+    <nav class="site-nav" id="primary">
       <a href="index.html">Home</a>
       <a href="docs.html">Build Guide</a>
+      <a href="tutorials.html">Field Guide</a>
       <a href="demos.html">Demos</a>
       <a href="workshops.html">Workshops</a>
-      <a href="index.html#about">About</a>
+      <a href="about.html">About</a>
 
       <a href="index.html#buy" class="btn btn-outline" style="padding:8px 18px;">Buy</a>
     </nav>
   </div>
 </header>
-
-<section class="hero" style="padding-bottom:20px;">
-  <div class="wrap" style="display:block;">
-    <span class="eyebrow">Tutorials // Go Exploring</span>
-    <h1>What to listen to first</h1>
-    <p class="lede">Your EMF Explorer Badge is built and powered on - now what? Here's a field guide to the signals hiding in your everyday surroundings.</p>
+<main id="main">
+<section class="hero lead"><div class="wrap">
+  <div><span class="eyebrow">Field guide  /  01</span>
+    <h1>Start with your <span class="accent">trackpad.</span></h1>
+    <p>Put on your headphones and hold the coils just above a laptop trackpad. Keep the badge still. Tap once, then drag a finger slowly across the pad.</p>
+<p>Listen for a change as your finger touches the surface. If it’s quiet, rotate the board a quarter turn and try again.</p>
+<a class="btn" href="demos.html#monitor">See the frequencies</a>
   </div>
-</section>
-
-<!-- ===== WHAT YOU CAN DETECT ===== -->
-<section style="padding-top:20px;">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Field Guide // 02</span>
-      <h2>What you can detect</h2>
-      <p>Hold your badge close to these everyday devices and listen through your headphones.</p>
-    </div>
-    <div class="grid cols-3">
-      <div class="panel card">
-        <div class="icon">🔌</div>
-        <h3>Power supplies</h3>
-        <p>Detect the low-frequency hum given off by chargers, adapters, and power bricks.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">💡</div>
-        <h3>Light switches</h3>
-        <p>Hear how a switch connects the power circuits running through the walls around you.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">💻</div>
-        <h3>Computers &amp; monitors</h3>
-        <p>Pick up the internal operational emissions of laptops, desktops, and displays.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🎛️</div>
-        <h3>Dimmers &amp; motor controllers</h3>
-        <p>Dimmer switches and motor speed controllers produce distinctive variable-frequency noise.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">📞</div>
-        <h3>Telecom devices</h3>
-        <p>Listen for the power circuit emissions of phones and communication equipment.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🍿</div>
-        <h3>Microwave ovens</h3>
-        <p>Detect emissions from the transformer and magnetron - from a safe distance, of course.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🎧</div>
-        <h3>Bluetooth headphones</h3>
-        <p>Hear the internal electronics at work - notice how the sound changes between connecting and transmitting.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">📺</div>
-        <h3>Remote controls</h3>
-        <p>Pick up IR emitters and other emissions when a remote is in use.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🛴</div>
-        <h3>...and beyond</h3>
-        <p>Scooters, parking meters, vending machines, "open" signs - explore everything you can find.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== EXPLORATION CHALLENGES ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="panel">
-      <h2>Exploration challenges</h2>
-      <p style="color:var(--text-dim);">New to listening for EMF? Try these starter challenges on your own or with a group:</p>
-      <ul class="steps">
-        <li>
-          <h4>The Bluetooth handshake</h4>
-          <p>Turn on a pair of Bluetooth headphones near your badge. Listen for the moment they connect to a phone - does the sound change?</p>
-        </li>
-        <li>
-          <h4>The touchpad tap</h4>
-          <p>Hold your badge near a laptop touchpad. Tap and drag your finger across it - what does touch sound like?</p>
-        </li>
-        <li>
-          <h4>The dimmer sweep</h4>
-          <p>If you have access to a dimmer switch, slowly turn it up and down while listening. Notice how the pitch shifts.</p>
-        </li>
-        <li>
-          <h4>The street walk</h4>
-          <p>Take your badge outside. Parking meters, "open" signs, scooters, and streetlights all have stories to tell.</p>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== GO DEEPER ===== -->
-<section style="padding-top:0;">
+  <img src="assets/images/kidwithEMFlistening.jpg" alt="Listening to a nearby device through headphones" fetchpriority="high">
+</div></section><section><div class="wrap">
+<h2>Three more listening experiments</h2>
+<article class="entry"><img loading="lazy" src="assets/images/emf-kit-parts.jpg" alt="EMF Explorer components"><div><h3>02 / At the charging cable</h3><p>Hold the badge near a phone charger. Disconnect the phone from the cable while leaving the charger in place. Does the rhythm change when the phone stops drawing power?</p></div></article>
+<article class="entry"><img loading="lazy" src="assets/images/emfmeterlisten.jpg" alt="Badge beside a parking meter"><div><h3>03 / On the street</h3><p>Try a parking meter, an illuminated sign or a vending machine. Start a step away. Listen again as you move closer. Which part sounds loudest?</p></div></article>
+<article class="entry"><img loading="lazy" src="assets/images/emfheldinfield.jpg" alt="Badge held out in a field"><div><h3>04 / Find a quiet spot</h3><p>Move away from buildings and power supplies. Listen to the background sound. Turn on a pair of Bluetooth headphones nearby and listen as they connect to a phone.</p></div></article>
+</div></section><section><div class="wrap">
+<h2>Keep a field notebook</h2>
+<p>Write down the object, the distance and what changed. Try a dimmer at two settings or compare a sleeping computer with one playing a video. Change one thing at a time.</p><a href="demos.html">Compare with my recordings →</a>
+</div></section><section style="padding-top:0;">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Further Reading // Go Deeper</span>
@@ -175,10 +98,7 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== CTA ===== -->
-<section style="padding-top:0;">
+</section><section style="padding-top:0;">
   <div class="wrap">
     <div class="panel text-center">
       <h2>Ready to build your own?</h2>
@@ -187,7 +107,7 @@
     </div>
   </div>
 </section>
-
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <p>EMF Explorer: listen to the electromagnetic fields around you.</p>

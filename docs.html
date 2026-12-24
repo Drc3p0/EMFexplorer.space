@@ -25,46 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Who is the EMF Explorer Badge for?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "This kit is for everyone curious about their surroundings. Wear it on a lanyard to light your way at night, or pick up headphones and start hunting for EMF signals. It's a great entry point into electronics, no prior experience required."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is EMF?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Every conductive material can act as an antenna, picking up small currents from electromagnetic waves, which can be amplified and heard. Everyday household electronics tend to emit disturbances between 20Hz and 20kHz, right in the range of human hearing. EMF Explorer amplifies those signals by roughly 1000x so you can hear them clearly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does the EMF Explorer Badge work?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Inductors on the board detect EMF signals. When a changing magnetic field passes near an inductor, it induces a voltage, which is amplified and sent to your headphones as sound."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is the EMF Explorer Badge made?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Designed in KiCad. The badge artwork was created with vector layers in Affinity Designer, then converted into KiCad layers using Gingerbread."
-      }
-    }
-  ]
-}
-</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,45 +38,90 @@
 </script>
 </head>
 <body>
-<canvas id="starfield"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<canvas aria-hidden="true" id="starfield"></canvas>
 
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand"><span class="dot"></span>EMF <span class="accent">EXPLORER</span></a>
-    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-    <nav class="site-nav">
+    <button class="nav-toggle" aria-controls="primary" aria-expanded="false" aria-label="Toggle menu">☰</button>
+    <nav class="site-nav" id="primary">
       <a href="index.html">Home</a>
       <a href="docs.html">Build Guide</a>
+      <a href="tutorials.html">Field Guide</a>
       <a href="demos.html">Demos</a>
       <a href="workshops.html">Workshops</a>
-      <a href="index.html#about">About</a>
+      <a href="about.html">About</a>
 
       <a href="index.html#buy" class="btn btn-outline" style="padding:8px 18px;">Buy</a>
     </nav>
   </div>
 </header>
-
+<main id="main">
 <section class="hero" style="padding-bottom:20px;">
   <div class="wrap" style="display:block;">
-    <h1>Build your EMF Explorer Badge</h1>
-    <p class="lede">Everything you need to assemble, understand, and troubleshoot your kit - written for explorers of all skill levels. Estimated build time: 1–2 hours.</p>
+    <h1>Build your EMF Explorer</h1>
+    <p class="lede">Allow 1–2 hours. Start by matching your parts to one of the two boards below.</p>
   </div>
 </section>
-
-<!-- ===== KIT TOGGLE ===== -->
 <section style="padding-top:20px; padding-bottom:0;">
   <div class="wrap">
     <div class="panel kit-toggle-panel">
       <span class="kit-toggle-label">Which kit do you have?</span>
       <div class="kit-toggle" role="group" aria-label="Select kit type">
-        <button type="button" class="kit-toggle-btn active" data-kit-select="th" aria-pressed="true">Through-Hole</button>
-        <button type="button" class="kit-toggle-btn" data-kit-select="smd" aria-pressed="false">SMD</button>
+        <button type="button" class="kit-toggle-btn active" data-kit-select="th" aria-pressed="true"><img src="assets/images/board-component-callouts.png" alt="">Through-hole<span>Leads go through holes in the board.</span></button>
+        <button type="button" class="kit-toggle-btn" data-kit-select="smd" aria-pressed="false"><img src="assets/images/EMF-SMDassembly.jpg" alt="">SMD<span>Tiny parts sit on flat metal pads.</span></button>
       </div>
     </div>
   </div>
 </section>
+<div class="wrap center">
+  <p data-kit="th"><a href="assets/docs/through-hole.pdf" download>Download the through-hole guide (PDF)</a> · <a href="https://sporklogic.com/emf-explorer/assembly-guide/">SporkLogic guide ↗</a></p>
+  <p data-kit="smd" hidden><a href="assets/docs/smd.pdf" download>Download the SMD guide (PDF)</a> · <a href="https://sporklogic.com/emf-explorer/assembly-guide/">SporkLogic guides ↗</a></p>
+  <noscript>For surface mount, use the <a href="assets/docs/smd.pdf">SMD guide</a>.</noscript>
+</div>
+<nav class="bench" aria-label="Build steps"><a href="#setup">Setup</a><a href="#parts">Assembly</a><a href="#test">Test</a><a href="#help">Help</a></nav>
+<section id="setup" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Safety first</h2>
+    </div>
+    <div class="grid cols-4">
+      <div class="panel card">
 
-<!-- ===== NEW TO SOLDERING ===== -->
+        <h3>Good ventilation</h3>
+        <p>Use local fume extraction and keep your face out of the plume.</p>
+      </div>
+      <div class="panel card">
+
+        <h3>Wash your hands</h3>
+        <p>Avoid eating or drinking while soldering - solder may contain lead. Wash hands when you're done.</p>
+      </div>
+      <div class="panel card">
+
+        <h3>Careful cutting</h3>
+        <p>When trimming leads, hold the lead or aim it downward to avoid flying metal. Wear safety glasses, and return the iron to its stand between joints.</p>
+      </div>
+      <div class="panel card" data-kit="smd" hidden>
+        <h3>Watch the tweezers</h3>
+        <p>Fine-tip tweezers are sharp, and it’s easy to drop SMD parts. Use carefully and don't poke anyone with them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="panel">
+      <h2>Step 1 - Gather your supplies</h2>
+      <ul>
+        <li>Soldering iron, stand, solder and a heat-resistant work surface</li>
+        <li>Fume extractor, safety glasses and flush cutters</li>
+        <li>Two AAA batteries and headphones with a 3.5 mm plug</li>
+        <li data-kit="smd" hidden>Fine-tip tweezers and optional copper braid for removing excess solder</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <section style="padding-top:20px;">
   <div class="wrap">
     <div class="panel" data-kit="th">
@@ -135,8 +141,8 @@
       <h2>New to soldering?</h2>
       <p style="color:var(--text-dim);">Refer to the infographic below, showing how to solder one pad, use tweezers to tack the part down, then solder the other side of the pad.</p>
       <img src="assets/images/SMDsolderingguide.png" alt="SMD soldering guide - solder one pad, tack the part with tweezers, solder the other side" loading="lazy" style="border-radius:8px; width:100%; margin-top:12px;">
-      <p style="color:var(--text-dim); margin-top:16px;">Check out this GIF to see SMD soldering in action.</p>
-      <video autoplay loop muted playsinline preload="metadata" poster="assets/images/SMDsoldering-poster.jpg" aria-label="Looping video of SMD soldering technique" style="border-radius:8px; width:100%; margin-top:12px; display:block;"><source src="assets/video/SMDsoldering.mp4" type="video/mp4"><img src="assets/images/SMDsoldering.gif" alt="Animated GIF of SMD soldering technique" loading="lazy" style="border-radius:8px; width:100%;"></video>
+      <p style="color:var(--text-dim); margin-top:16px;">Play the close-up to see how to tack down the first end.</p>
+      <video controls loop muted playsinline preload="none" poster="assets/images/SMDsoldering-poster.jpg" aria-label="Looping video of SMD soldering technique" style="border-radius:8px; width:100%; margin-top:12px; display:block;"><source src="assets/video/SMDsoldering.mp4" type="video/mp4"><img src="assets/images/SMDsoldering.gif" alt="Animated GIF of SMD soldering technique" loading="lazy" style="border-radius:8px; width:100%;"></video>
       <div class="callout">
         <strong>Soldering tip:</strong> Keep your iron tip tinned to prevent oxidation, which reduces solder adherence and heat transfer. Clean the tip with a sponge or brass cleaner, and always leave fresh solder on the tip when not in use.
       </div>
@@ -145,80 +151,24 @@
     <div class="panel mt-lg" data-kit="smd" hidden>
       <h2>Soldering ICs</h2>
       <p style="color:var(--text-dim);">For soldering ICs, you can try soldering one pin at a time, or if you have copper desoldering braid available, try out this drag soldering technique.</p>
-      <video autoplay loop muted playsinline preload="metadata" poster="assets/images/SMDicSoldering-poster.jpg" aria-label="Looping video of drag soldering technique for ICs" style="border-radius:8px; width:100%; margin-top:12px; display:block;"><source src="assets/video/SMDicSoldering.mp4" type="video/mp4"><img src="assets/images/SMDicSoldering.gif" alt="Animated GIF of drag soldering technique for ICs" loading="lazy" style="border-radius:8px; width:100%;"></video>
-      <p style="color:var(--text-dim); margin-top:16px;">To drag-solder your IC, tack one corner pin of your IC to get your pins lined up. Then flood each side with solder, ensuring all pins and pads are coated. Then, use a piece of braided copper to soak up the excess solder. Make sure to not pull away the copper if it hardens on your pins..use your iron to remelt the solder to remove the excess safely.</p>
+      <video controls loop muted playsinline preload="none" poster="assets/images/SMDicSoldering-poster.jpg" aria-label="Looping video of drag soldering technique for ICs" style="border-radius:8px; width:100%; margin-top:12px; display:block;"><source src="assets/video/SMDicSoldering.mp4" type="video/mp4"><img src="assets/images/SMDicSoldering.gif" alt="Animated GIF of drag soldering technique for ICs" loading="lazy" style="border-radius:8px; width:100%;"></video>
+      <p style="color:var(--text-dim); margin-top:16px;">To drag-solder your IC, tack one corner pin of your IC to get your pins lined up. Then flood each side with solder, ensuring all pins and pads are coated. Then, use a piece of braided copper to soak up the excess solder. Make sure to not pull away the copper if it hardens on your pins. Use your iron to remelt the solder to remove the excess safely.</p>
     </div>
   </div>
 </section>
-
-<!-- ===== SAFETY ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Safety first</h2>
-    </div>
-    <div class="grid cols-4">
-      <div class="panel card">
-        <div class="icon">💨</div>
-        <h3>Good ventilation</h3>
-        <p>Avoid inhaling solder smoke. Exhale while soldering to blow fumes away, and work in a well-ventilated area or use a fume extractor.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🧼</div>
-        <h3>Wash your hands</h3>
-        <p>Avoid eating or drinking while soldering - solder may contain lead. Wash hands when you're done.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🥽</div>
-        <h3>Careful cutting</h3>
-        <p>When trimming leads, hold the lead or aim it downward to avoid flying metal. Wear safety glasses, and keep your iron away from anything but its stand while hot.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">⚠️</div>
-        <h3>Watch the tweezers</h3>
-        <p>Fine-tip tweezers are sharp, and its easy to drop SMD parts. Use carefully and don't poke anyone with them.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SUPPLIES ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="panel">
-      <h2>Step 1 - Gather your supplies</h2>
-      <div class="grid cols-2" data-kit="smd" hidden>
-        <ul style="color:var(--text-dim); line-height:2; margin:0;">
-          <li>Soldering iron (40–80W recommended)</li>
-          <li>Solder</li>
-          <li>Heat-resistant work surface</li>
-          <li>Fine-tip tweezers</li>
-        </ul>
-        <ul style="color:var(--text-dim); line-height:2; margin:0;">
-          <li>Wire snips for trimming leads</li>
-          <li>Two AAA batteries</li>
-          <li>Headphones with a 3.5mm audio plug</li>
-          <li>Copper braid for removing excess solder (optional)</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== ASSEMBLY STEPS ===== -->
-<section style="padding-top:0;">
+<section id="parts" style="padding-top:0;">
   <div class="wrap">
     <div class="panel">
       <div data-kit="th">
         <h2>Step 2 - Place and solder components</h2>
         <p style="color:var(--text-dim);">This board layout photo is your build guide. Red text labels on parts indicate they must be inserted in a specific orientation - read the description for each part before placing it. Solder in stages and check your work as you go. Zoom in on the diagram as needed.</p>
-        <img src="assets/images/board-component-callouts.png" alt="Rear-of-board component callout diagram" loading="lazy" style="border-radius:8px; max-width:576px; width:100%; margin:16px auto 0; display:block;">
+        <a href="assets/images/board-component-callouts.png"><img src="assets/images/board-component-callouts.png" alt="Rear-of-board component callout diagram" loading="lazy" style="border-radius:8px; max-width:576px; width:100%; margin:16px auto 0; display:block;"><br>Open full-size diagram ↗</a>
         <p style="color:var(--text-dim); margin-top:16px;">Prefer video? Watch the <a href="https://www.youtube.com/watch?v=RpOQVFWgqNM" target="_blank" rel="noopener">full video assembly guide on YouTube</a>.</p>
       </div>
       <div data-kit="smd" hidden>
         <h2>Step 2 - Place and solder components</h2>
-        <p style="color:var(--text-dim);">This board layout photo is your build guide. Lay out your parts ahead of time and identify where everything goes. SMD resistors are two different sizes and have different text labels on the part, and SMD capacitors are different colors and sizes. The LED and inductor legs need to be pre-bent and trimmed to fit before soldering in place. Some parts must be placed in a specific orientation, so examine the description for each part before placing it. Solder in stages and check your work as you go. Zoom in on the photo as needed.</p>
-        <img src="assets/images/EMF-SMDassembly.jpg" alt="SMD component layout diagram" loading="lazy" style="border-radius:8px; max-width:576px; width:100%; margin:16px auto 0; display:block;">
+        <p style="color:var(--text-dim);">This board layout photo is your build guide. Solder the battery holders last. Lay out your parts ahead of time and identify where everything goes. SMD resistors are two different sizes and have different text labels on the part, and SMD capacitors are different colors and sizes. The LED and inductor legs need to be pre-bent and trimmed to fit before soldering in place. Some parts must be placed in a specific orientation, so examine the description for each part before placing it. Solder in stages and check your work as you go. Zoom in on the photo as needed.</p>
+        <a href="assets/images/EMF-SMDassembly.jpg"><img src="assets/images/EMF-SMDassembly.jpg" alt="SMD component layout diagram" loading="lazy" style="border-radius:8px; max-width:576px; width:100%; margin:16px auto 0; display:block;"><br>Open full-size diagram ↗</a>
       </div>
     </div>
 
@@ -237,121 +187,25 @@
     </div>
 
     <div class="panel mt-lg">
-      <h2>Step 4 - Power on and test</h2>
-      <p style="color:var(--text-dim);">Connect the batteries, plug in your headphones, and hold your EMF board close to an electronic device - a cellphone, a power cable, even your soldering iron. You should hear that device's EMF signature in your headphones.</p>
+      <h2 id="test">Step 4 - Power on and test</h2>
+      <p style="color:var(--text-dim);">Check the battery markings before installing two AAA cells. Plug in your headphones and switch the badge on. Move the coils near a laptop or charger, then rotate the board slowly and listen for changes.</p>
     </div>
 
     <div class="panel mt-lg">
       <h2>Step 5 - Go exploring!</h2>
-      <p style="color:var(--text-dim);">Listen to different devices and notice the differences. How do Bluetooth headphones sound when connecting versus transmitting? What does a laptop touchpad sound like under your finger? Get curious about everything around you - the field guide below has ideas on what to listen to first.</p>
+      <p style="color:var(--text-dim);">Try the <a href="tutorials.html">field guide</a> or <a href="demos.html#monitor">see the signal on the frequency monitor</a>.</p>
     </div>
   </div>
 </section>
-
-<!-- ===== WHAT YOU CAN DETECT ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>What to listen to first</h2>
-      <p>Hold your badge close to these everyday devices and listen through your headphones.</p>
-    </div>
-    <div class="grid cols-4" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
-      <div class="panel card">
-        <div class="icon">🔌</div>
-        <h3>Power supplies</h3>
-        <p>Detect the low-frequency hum given off by chargers, adapters, and power bricks.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">💡</div>
-        <h3>Light switches</h3>
-        <p>Hear how a switch connects the power circuits running through the walls around you.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">💻</div>
-        <h3>Computers &amp; monitors</h3>
-        <p>Pick up the internal operational emissions of laptops, desktops, and displays.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🎛️</div>
-        <h3>Dimmers &amp; motor controllers</h3>
-        <p>Dimmer switches and motor speed controllers produce distinctive variable-frequency noise.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">📞</div>
-        <h3>Telecom devices</h3>
-        <p>Listen for the power circuit emissions of phones and communication equipment.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🎧</div>
-        <h3>Bluetooth headphones</h3>
-        <p>Hear the internal electronics at work - notice how the sound changes between connecting and transmitting.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">📺</div>
-        <h3>Remote controls</h3>
-        <p>Pick up IR emitters and other emissions when a remote is in use.</p>
-      </div>
-      <div class="panel card">
-        <div class="icon">🛴</div>
-        <h3>...and beyond</h3>
-        <p>Scooters, parking meters, vending machines, "open" signs - explore everything you can find.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== EXPLORATION CHALLENGES ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="panel">
-      <h2>Exploration challenges</h2>
-      <p style="color:var(--text-dim);">New to listening for EMF? Try these starter challenges on your own or with a group:</p>
-      <ul class="steps">
-        <li>
-          <h4>The Bluetooth handshake</h4>
-          <p>Turn on a pair of Bluetooth headphones near your badge. Listen for the moment they connect to a phone - does the sound change?</p>
-        </li>
-        <li>
-          <h4>The touchpad tap</h4>
-          <p>Hold your badge near a laptop touchpad. Tap and drag your finger across it - what does touch sound like?</p>
-        </li>
-        <li>
-          <h4>The dimmer sweep</h4>
-          <p>If you have access to a dimmer switch, slowly turn it up and down while listening. Notice how the pitch shifts.</p>
-        </li>
-        <li>
-          <h4>The street walk</h4>
-          <p>Take your badge outside. Parking meters, "open" signs, scooters, and streetlights all have stories to tell.</p>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== HOW IT WORKS ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Learn more about the board and how it works</h2>
-    </div>
-    <div class="grid cols-2">
-      <div class="panel">
-        <h3>Who's it for?</h3>
-        <p style="color:var(--text-dim);">This kit is for everyone curious about their surroundings. Wear it on a lanyard to light your way at night, or pick up headphones and start hunting for EMF signals. It's a great entry point into electronics - no prior experience required.</p>
-      </div>
-      <div class="panel">
-        <h3>What is EMF?</h3>
-        <p style="color:var(--text-dim);">Every conductive material can act as an antenna, picking up small currents from electromagnetic waves, which can be amplified and heard. Likewise, anything emitting electronic signals radiates them into the space around it - signals a coil of wire (like the inductors on this board) can pick up. Everyday household electronics tend to emit disturbances between 20Hz and 20kHz - right in the range of human hearing. EMF Explorer amplifies those signals by roughly 1000x so you can hear them clearly.</p>
-      </div>
-      <div class="panel">
-        <h3>How does it work?</h3>
-        <p style="color:var(--text-dim);">Inductors on the board detect EMF signals. When a changing magnetic field passes near an inductor, it induces a voltage - that voltage is amplified and sent to your headphones as sound.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== GO DEEPER ===== -->
+<section id="help"><div class="wrap">
+<h2>Troubleshooting</h2>
+<p>Switch off and remove the batteries before adjusting any components.</p>
+<details><summary>The LED stays dark</summary><p>Check both battery directions and the position of each holder against the diagram. Compare the LED orientation with the markings on your board.</p></details>
+<details><summary>The light works but I hear nothing</summary><p>Test the headphones on another device. Seat the plug fully, then move both coils close to a working laptop. If it stays silent, inspect the jack, coils and amplifier pins against the photo.</p></details>
+<details><summary>There’s a constant buzz</summary><p>Move away from your workbench, lights and chargers. Rotate the badge. If the buzz changes, you may be hearing the equipment around you.</p></details>
+<details><summary>I see a solder bridge</summary><p>Compare the pins with the diagram. If solder joins pads that should be separate, leave the batteries out and ask for help before powering up.</p></details>
+<p>Still stuck? Send <a href="mailto:hello@darcyneal.com">hello@darcyneal.com</a> your kit type, a photo of each side and a description of what you hear.</p>
+</div></section>
 <section style="padding-top:0;">
   <div class="wrap">
     <div class="section-head">
@@ -378,7 +232,7 @@
       <div class="panel">
         <img src="assets/images/Frequency%20monitor.png" alt="EMF Explorer frequency monitor - real-time spectrum analyzer showing signal peaks" loading="lazy" style="border-radius:8px; width:100%; margin-bottom:14px; display:block;">
         <h3>Try the frequency monitor</h3>
-        <p style="color:var(--text-dim);">Plug your badge into your computer with a 3.5mm TRS to USB-C cable and <a href="https://sporklogic.com/emf-explorer/frequency-monitor/" target="_blank" rel="noopener">see the frequencies it's picking up in real time</a>.</p>
+        <p style="color:var(--text-dim);">Plug your badge into your computer with a cable that supports microphone input and <a href="demos.html#monitor" target="_blank" rel="noopener">see the frequencies it's picking up in real time</a>.</p>
       </div>
       <div class="panel">
         <img src="assets/images/EMF%20zine.jpg" alt="EMF Explorer Zine cover - hand illustrated companion guide to the electromagnetic universe" loading="lazy" style="border-radius:8px; width:100%; margin-bottom:14px; display:block;">
@@ -388,7 +242,7 @@
     </div>
   </div>
 </section>
-
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <p>EMF Explorer: listen to the electromagnetic fields around you.</p>

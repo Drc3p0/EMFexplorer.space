@@ -5,7 +5,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".site-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", () => nav.classList.toggle("open"));
+    const setOpen = open => {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    nav.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
   }
 
   // Mark active nav link based on current page
@@ -34,7 +45,8 @@ function initKitToggle() {
     const fromUrl = params.get("kit");
     if (validKits.includes(fromUrl)) return fromUrl;
 
-    const stored = localStorage.getItem("kit-type");
+    let stored;
+    try { stored = localStorage.getItem("kit-type"); } catch {}
     if (validKits.includes(stored)) return stored;
 
     return "th";
@@ -53,7 +65,8 @@ function initKitToggle() {
       btn.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
 
-    localStorage.setItem("kit-type", kit);
+    try { localStorage.setItem("kit-type", kit); } catch {}
+    document.querySelectorAll("[data-kit][hidden] video").forEach(video => video.pause());
 
     if (updateUrl) {
       const params = new URLSearchParams(location.search);
@@ -86,7 +99,7 @@ function initReveal() {
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0 }
   );
 
   targets.forEach((el) => {
@@ -110,7 +123,7 @@ function initReveal() {
 // ── Starfield ──────────────────────────────────────────────────────────────
 (function starfield() {
   const canvas = document.getElementById("starfield");
-  if (!canvas) return;
+  if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ctx = canvas.getContext("2d");
   let w, h, stars;
   let streaks = [];
@@ -264,8 +277,10 @@ document.addEventListener("DOMContentLoaded", () => {
       iframe.title = el.getAttribute("aria-label") || "YouTube video";
       iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
-      el.replaceChildren(iframe);
-      el.style.cursor = "default";
+      const player = document.createElement("div");
+      player.className = "yt-lite";
+      player.append(iframe);
+      el.replaceWith(player);
     }, { once: true });
   });
 });

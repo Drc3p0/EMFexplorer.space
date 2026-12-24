@@ -37,33 +37,33 @@
 </script>
 </head>
 <body>
-<canvas id="starfield"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<canvas aria-hidden="true" id="starfield"></canvas>
 
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand"><span class="dot"></span>EMF <span class="accent">EXPLORER</span></a>
-    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-    <nav class="site-nav">
+    <button class="nav-toggle" aria-controls="primary" aria-expanded="false" aria-label="Toggle menu">☰</button>
+    <nav class="site-nav" id="primary">
       <a href="index.html">Home</a>
       <a href="docs.html">Build Guide</a>
+      <a href="tutorials.html">Field Guide</a>
       <a href="demos.html">Demos</a>
       <a href="workshops.html">Workshops</a>
-      <a href="index.html#about">About</a>
+      <a href="about.html">About</a>
 
       <a href="index.html#buy" class="btn btn-outline" style="padding:8px 18px;">Buy</a>
     </nav>
   </div>
 </header>
-
+<main id="main">
 <section class="hero" style="padding-bottom:20px;">
   <div class="wrap" style="display:block;">
-    <h1>Hear it before you build it</h1>
-    <p class="lede">A taste of what the EMF Explorer Badge sounds like, an interactive way to explore frequencies in your browser, and the full illustrated zine.</p>
+    <h1>Listen to the badge</h1>
+    <p>Play a soundwalk, study the signal from your own badge or try a <a href="tutorials.html">listening experiment</a>.</p>
+    <div class="choices"><a class="btn" href="#monitor">Frequency monitor</a><a href="#slides">Workshop slides</a><a href="#zine">Zine</a></div>
   </div>
-</section>
-
-<!-- ===== SOUND EXAMPLES ===== -->
-<section style="padding-top:20px;">
+</section><section style="padding-top:20px;">
   <div class="wrap">
     <div class="section-head">
       <h2>Soundwalks</h2>
@@ -78,43 +78,22 @@
       <a href="https://www.youtube.com/playlist?list=PLv4aAZ9vybC-C60QNva_aFFxgQik_hsGD" target="_blank" rel="noopener" class="btn btn-outline">Open full playlist on YouTube</a>
     </div>
   </div>
-</section>
-
-<!-- ===== WORKSHOP SLIDES ===== -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="panel">
-      <h2>Workshop slides</h2>
-      <p style="color:var(--text-dim);">The full interactive workshop deck - the science, the build, and how to troubleshoot your badge. Click into the slides below, then use the arrow keys or spacebar to navigate, <code>P</code> for speaker notes, and <code>F</code> for fullscreen.</p>
-      <div style="margin-top:16px; border:1px solid var(--border); border-radius:8px; overflow:hidden; position:relative; padding-bottom:72.9%; height:0;">
-        <iframe src="https://drc3p0.github.io/EMF-slides/" title="EMF Explorer Workshop Slides" loading="lazy" allow="fullscreen" allowfullscreen style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"></iframe>
-      </div>
-      <p style="color:var(--text-dim); font-size:0.85rem; margin-top:8px;">Having trouble with keyboard controls or fullscreen inside the embed? Open the slides directly:</p>
-      <a href="https://drc3p0.github.io/EMF-slides/" target="_blank" rel="noopener" class="btn mt-lg">Open Slides in New Tab</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== INTERACTIVE FREQUENCY MONITOR ===== -->
-<section style="padding-top:0;">
+</section><section id="monitor" style="padding-top:0;">
   <div class="wrap">
     <div class="panel">
       <h2>Interactive frequency monitor</h2>
-      <p style="color:var(--text-dim);">Plug your EMF Explorer into your computer with a 3.5mm TRS to USB-C microphone input cable, then click below to see the frequencies it's hearing in real time. Requires microphone access - your browser will prompt you to allow it. No audio is recorded or transmitted; everything runs locally in your browser.</p>
+      <p style="color:var(--text-dim);">Connect the headphone jack to a microphone input. If you use USB-C, choose an adapter that accepts microphone input. Select it in your device settings and allow microphone access. Analysis stays in this browser. No recording is saved or uploaded.</p>
       <div class="freq-display">
-        <canvas id="freq-canvas"></canvas>
+        <canvas aria-label="Audio spectrum in hertz" id="freq-canvas"></canvas>
         <div id="freq-peak-overlay"></div>
       </div>
       <div class="freq-controls">
-        <button type="button" id="freq-start-btn" class="btn">Start Exploring</button>
-        <p id="freq-status" class="freq-status"></p>
+        <button type="button" id="freq-start-btn" class="btn">Start monitor</button>
+        <p role="status" id="freq-status" class="freq-status"></p>
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== ZINE ===== -->
-<section style="padding-top:0;">
+<p class="center">Seeing your voice? Check whether your computer selected its built-in microphone.</p></section><section id="zine" style="padding-top:0;">
   <div class="wrap">
     <div class="grid cols-2">
       <div class="panel">
@@ -129,10 +108,19 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== GALLERY ===== -->
-<section style="padding-top:0;">
+</section><section id="slides" style="padding-top:0;">
+  <div class="wrap">
+    <div class="panel">
+      <h2>Workshop slides</h2>
+      <p style="color:var(--text-dim);">The full interactive workshop deck - the science, the build, and how to troubleshoot your badge. Click into the slides below, then use the arrow keys or spacebar to navigate, <code>P</code> for speaker notes, and <code>F</code> for fullscreen.</p>
+      <div style="margin-top:16px; border:1px solid var(--border); border-radius:8px; overflow:hidden; position:relative; padding-bottom:72.9%; height:0;">
+        <iframe src="https://drc3p0.github.io/EMF-slides/" title="EMF Explorer Workshop Slides" loading="lazy" allow="fullscreen" allowfullscreen style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"></iframe>
+      </div>
+      <p style="color:var(--text-dim); font-size:0.85rem; margin-top:8px;">Having trouble with keyboard controls or fullscreen inside the embed? Open the slides directly:</p>
+      <a href="https://drc3p0.github.io/EMF-slides/" target="_blank" rel="noopener" class="btn mt-lg">Open Slides in New Tab</a>
+    </div>
+  </div>
+</section><section style="padding-top:0;">
   <div class="wrap">
     <div class="section-head">
       <h2>What people are exploring</h2>
@@ -145,7 +133,7 @@
     </div>
   </div>
 </section>
-
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <p>EMF Explorer: listen to the electromagnetic fields around you.</p>
